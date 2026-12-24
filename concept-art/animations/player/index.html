@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Little Mage animations</title>
+<meta name="claude:search" content="A player for the Little Mage game's character animations. Pick a move, such as walking, running, defending or a fire, water or air spell, and watch the watercolor or cut-paper mage perform it in a loop, at full or slow speed. A sprite animation test or motion mockup for a video game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#231a2e);--ink:light-dark(#2a2033,#f5effa);--soft:light-dark(#62556e,#c9bcd6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+header{background:#6b4288;color:#fff;padding:18px 20px}header h1{max-width:1160px;margin:auto}
+h1,h2{font-family:Gaegu,"Comic Sans MS",cursive;line-height:1.05;margin:0}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:28px;margin:0 0 10px}
+main{max-width:1200px;margin:auto;padding:20px;display:grid;gap:24px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+canvas{display:block;width:100%;max-width:calc(100vh - 170px);min-width:min(100%,300px);aspect-ratio:1;border-radius:14px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px}section{margin-bottom:26px}
+button{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;color:inherit;background:none;border:2px solid currentColor;border-radius:22px;padding:6px 17px;cursor:pointer}
+[aria-pressed=true]{background:#b8393c;border-color:#b8393c;color:#fff}:focus-visible{outline:3px solid #ecb52f;outline-offset:3px}
+#note{min-height:3em;margin:12px 0;color:var(--soft);text-align:center}.ctl{justify-content:center}
+@media(max-width:700px){main{grid-template-columns:1fr}canvas{max-width:none}}
+</style></head><body><header><h1>Little Mage on the move</h1></header>
+<main><div><canvas id="c" width="1200" height="1200" role="img" aria-label="The mage animation"></canvas><p id="note">Loading the pictures…</p><div class="row ctl"><button id="play">Pause</button><button id="slow" aria-pressed="false">Slow motion</button></div></div>
+<div><section><h2>Walking around</h2><div class="row" id="mapB"></div></section><section><h2>In a battle</h2><div class="row" id="batB"></div></section></div></main>
+<script src="rig.js"></script>
+<script>{
+const $=i=>document.getElementById(i),g=$('c').getContext('2d');let cur='map-walk',t=0,last=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,slow=false;
+for(const k in ANIM)$(k.startsWith('map')?'mapB':'batB').insertAdjacentHTML('beforeend',`<button data-k="${k}">${ANIM[k].name}</button>`);
+const ui=()=>{document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));$('note').textContent=ANIM[cur].note;$('play').textContent=run?'Pause':'Play';$('slow').setAttribute('aria-pressed',slow)};
+const pick=k=>{if(ANIM[k]){cur=k;t=0;ui();draw(g,cur,t)}};
+loadRig('').then(()=>{ui();document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pick(b.dataset.k);history.replaceState(null,'','#'+cur)});addEventListener('hashchange',()=>pick(location.hash.slice(1)));pick(location.hash.slice(1));
+$('play').onclick=()=>{run=!run;ui()};$('slow').onclick=()=>{slow=!slow;ui()};
+const f=n=>{const d=Math.min(.1,(n-last)/1000);last=n;if(run)t+=d*(slow?.35:1);draw(g,cur,t);requestAnimationFrame(f)};requestAnimationFrame(f)}).catch(()=>{$('note').textContent='The pictures did not load. Reload the page to try again.'});
+}</script></body></html>
