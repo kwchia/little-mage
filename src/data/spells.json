@@ -1,0 +1,11 @@
+{
+  "water": { "name": "Water", "icon": "drop", "dice": 1, "recharge": 0, "short": "1 die", "text": "Always ready." },
+  "fire": { "name": "Fire", "icon": "fire", "dice": 2, "recharge": 1, "short": "2 dice", "text": "Hits hard, then recharges for a turn." },
+  "air": { "name": "Air", "icon": "wind", "dice": 1, "half": true, "recharge": 0, "effect": "shield", "short": "half a die · shields you", "text": "The enemy's next attack only does half." },
+  "surprise": { "name": "Surprise", "icon": "card1", "dice": 2, "recharge": 2, "effect": "steal", "short": "2 dice", "text": "Also takes one item, or one life if there are none." },
+  "cheer": { "name": "Cheer", "icon": "card2", "dice": 1, "recharge": 2, "effect": "skip", "short": "1 die · enemy skips a turn", "text": "The enemy stops to celebrate and misses its turn." },
+  "joyful": { "name": "Joyful", "icon": "card3", "dice": 1, "recharge": 0, "effect": "gamble", "short": "odd: hits · even: tokens", "text": "Odd: hit, then roll and hit again. Even: win 5 tokens." },
+  "thunder": { "name": "Thunder", "icon": "bolt", "dice": 3, "recharge": 3, "price": 90, "short": "3 dice", "text": "The biggest hit you can buy. Takes three turns to recharge." },
+  "shadow": { "name": "Shadow", "icon": "orb", "dice": 2, "recharge": 0, "short": "2 dice", "text": "" },
+  "breeze": { "name": "Breeze", "icon": "gust", "dice": 1, "recharge": 0, "short": "1 die", "text": "" }
+}

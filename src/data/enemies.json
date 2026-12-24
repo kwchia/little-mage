@@ -1,0 +1,4 @@
+{
+  "soldier": { "name": "Soldier", "spells": ["shadow", "breeze"], "scene": "battle-road", "hello": "A soldier of the evil mage blocks the road!" },
+  "army": { "name": "The army", "spells": ["shadow", "breeze"], "scene": "battle-camp", "hello": "A whole army stands in your way!" }
+}

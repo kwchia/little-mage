@@ -1,0 +1,49 @@
+{
+  "name": "The Whazzoldoo road",
+  "width": 5400,
+  "height": 1800,
+  "start": [780, 930],
+  "exitX": 5230,
+  "roadWidth": 132,
+  "road": [[600, 890], [900, 955], [1200, 910], [1600, 880], [2000, 900], [2350, 1000], [2700, 965], [3000, 830], [3300, 800], [3600, 895], [3900, 920], [4300, 905], [4700, 885], [5100, 905], [5460, 900]],
+  "castle": { "x": 330, "y": 860, "size": 1.25 },
+  "river": { "x": 3700, "width": 160, "bridgeY": 915, "bridgeHeight": 170 },
+  "ponds": [[3140, 1225, 170, 92], [2300, 520, 150, 80]],
+  "houses": [
+    [1060, 560, 240, 190, "#c98a62"], [1335, 510, 195, 170, "#7f9fc4"], [1960, 560, 230, 185, "#c96a5a"],
+    [1130, 1100, 230, 180, "#d6a94a"], [1690, 1120, 220, 175, "#a88ac0"], [2010, 1150, 210, 165, "#7f9fc4"]
+  ],
+  "tents": [[4330, 600, 105], [4560, 520, 90], [4400, 1240, 110]],
+  "trees": [
+    [100, 420, 105], [330, 380, 92], [560, 470, 98], [780, 560, 90], [690, 330, 100], [80, 1230, 100], [300, 1290, 98], [540, 1230, 92], [820, 1260, 104],
+    [2460, 330, 100], [2600, 390, 98], [2720, 320, 104], [2540, 560, 100], [2690, 560, 96], [2610, 720, 98], [2740, 710, 88],
+    [2600, 1220, 98], [2730, 1210, 92], [2520, 1370, 102], [2680, 1390, 100], [2590, 1530, 100], [2790, 1540, 90],
+    [3010, 370, 98], [3030, 550, 92], [3460, 380, 100], [3440, 570, 94], [3130, 260, 90], [3330, 250, 92],
+    [3480, 1190, 100], [3560, 1420, 98], [3260, 1450, 94], [4080, 420, 98], [4120, 1330, 100],
+    [4800, 330, 100], [4930, 400, 98], [4830, 560, 102], [4960, 620, 92], [4850, 1190, 98], [4970, 1150, 92], [4800, 1370, 102], [4940, 1350, 98], [4870, 1540, 100],
+    [5180, 480, 90], [5320, 620, 86], [5150, 1290, 96], [5330, 1180, 88]
+  ],
+  "border": { "top": 110, "bottom": 1690, "every": 190, "radius": 108 },
+  "rocks": [[2420, 1180, 34], [3560, 640, 40], [3240, 1080, 30], [4180, 720, 44], [4640, 1060, 38], [5090, 1050, 36], [920, 760, 26]],
+  "well": [1500, 1110, 62],
+  "fire": [4500, 930, 40],
+  "stall": [1700, 640, 260, 130],
+  "people": [
+    { "id": "guard", "look": "guard", "x": 980, "y": 800, "name": "Castle guard", "face": 180, "lines": ["The king says you're the most exceptional mage in the kingdom!", "…You look nervous. Did you spend your 150 tokens at the shop yet? It's in the village, just down the road.", "Save Fire for when it counts. It needs a turn to recharge."] },
+    { "id": "villager", "look": "villager", "x": 1440, "y": 1005, "name": "Villager", "face": 0, "lines": ["I saw your twin the night before the ceremony, packing a bag.", "Then a cold wind blew out all my candles. Strange, isn't it?", "Cast Air before a big hit. The enemy's next attack only does half."] },
+    { "id": "shop", "look": "shopkeeper", "x": 1700, "y": 752, "name": "Shopkeeper", "face": 180, "shop": true, "lines": [] }
+  ],
+  "things": [
+    { "id": "well", "x": 1500, "y": 1110, "reach": 165, "name": "The well", "lines": ["You drop in a pebble and make a wish. …Splash!"] },
+    { "id": "warning", "art": "sign", "x": 2290, "y": 860, "reach": 130, "name": "Wobbly sign", "lines": ["BEWARE! The evil mage's soldiers are on this road.", "Under that, someone has added: “They get their breath back when nobody is looking.”"] },
+    { "id": "basket", "art": "basket", "x": 2920, "y": 1420, "reach": 130, "name": "Picnic basket", "gives": { "bun": 1 }, "lines": ["Someone left in a hurry. You find a berry bun!"], "after": ["Just crumbs now."] },
+    { "id": "chest", "art": "chest", "x": 3235, "y": 400, "reach": 130, "name": "Treasure chest", "gives": { "potion": 1 }, "tokens": 30, "lines": ["You find a healing potion and 30 tokens!"], "after": ["The chest is empty."] },
+    { "id": "swamp", "art": "sign", "x": 5170, "y": 770, "reach": 140, "name": "Mossy sign", "lines": ["TO THE SWAMP. Mind the alligator."] }
+  ],
+  "enemies": [
+    { "id": "soldier1", "kind": "soldier", "x": 2650, "y": 975, "sees": 205 },
+    { "id": "soldier2", "kind": "soldier", "x": 3235, "y": 580, "sees": 165 },
+    { "id": "soldier3", "kind": "soldier", "x": 4000, "y": 925, "sees": 205 },
+    { "id": "army", "kind": "army", "x": 4900, "y": 890, "sees": 250 }
+  ]
+}
