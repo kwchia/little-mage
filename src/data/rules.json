@@ -1,0 +1,13 @@
+{
+  "yourLife": { "value": 18, "label": "Your full life", "options": [18, 24, 30] },
+  "soldierLife": { "value": 14, "label": "Soldier's life", "options": [10, 14, 18] },
+  "armyLife": { "value": 30, "label": "Army's life", "options": [20, 25, 30, 35] },
+  "startTokens": { "value": 150, "label": "Tokens from the king (new game)", "options": [50, 100, 150, 250] },
+  "first": { "value": "you", "label": "Who goes first?", "open": true, "options": ["you", "enemy"], "names": ["You", "The enemy"] },
+  "cheerRecharge": { "value": 2, "label": "Cheer recharges for", "open": true, "options": [0, 1, 2, 3], "names": ["No turns", "1 turn", "2 turns", "3 turns"] },
+  "surpriseTakes": { "value": "enemy", "label": "Surprise takes an item or life from", "open": true, "options": ["enemy", "you"], "names": ["The enemy", "You, as its price"] },
+  "joyfulSecond": { "value": "hits", "label": "Joyful's second roll", "open": true, "options": ["hits", "gamble"], "names": ["Always hits", "Can turn into tokens"] },
+  "itemCost": { "value": "free", "label": "Using an item in battle", "open": true, "options": ["free", "turn"], "names": ["Free, once a turn", "Uses up your turn"] },
+  "beatenReturn": { "value": "no", "label": "Do beaten enemies come back?", "open": true, "options": ["no", "yes"], "names": ["No", "Yes, once out of view"] },
+  "speed": { "value": 1.3, "label": "Battle speed", "options": [1, 1.3, 2], "names": ["Slow", "Normal", "Fast"] }
+}

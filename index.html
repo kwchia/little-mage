@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Mage level 1</title>
+<meta name="claude:search" content="The first playable level of Little Mage, a storybook adventure game for the browser. Walk a little mage from the castle through a village, talk to people, shop for items, and win turn-based battles by casting spells and rolling dice. Hand-painted watercolor and cut-paper look, with a playtest panel for changing the battle rules.">
+</head>
+<body>
+<main id="stage">
+  <div id="game" role="application" aria-label="Little Mage game"></div>
+  <div id="loading"><span>Unpacking the paper kingdom…</span><progress id="progress" max="1" value="0"></progress></div>
+  <div id="spoken" aria-live="polite"></div>
+</main>
+<details id="playtest">
+  <summary>Playtest controls</summary>
+  <p>Change a rule and it applies from the next battle. Your changes stay in this browser.</p>
+  <div class="row">
+    <button id="meet-soldier">Go to a soldier</button>
+    <button id="meet-army">Go to the army</button>
+    <button id="tokens">Add 100 tokens</button>
+    <button id="again">Start the level over</button>
+    <button id="reset">Put the rules back</button>
+  </div>
+  <div id="rules"></div>
+</details>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

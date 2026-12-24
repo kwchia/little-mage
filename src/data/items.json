@@ -1,0 +1,5 @@
+{
+  "bun": { "name": "Berry bun", "icon": "bun", "price": 20, "heal": 1, "short": "heals 1 die", "text": "Roll one die and get that much life back." },
+  "potion": { "name": "Healing potion", "icon": "potion", "price": 45, "heal": 2, "short": "heals 2 dice", "text": "Roll two dice and get that much life back." },
+  "tea": { "name": "Strength tea", "icon": "tea", "price": 25, "boost": 1, "short": "next spell: +1 die", "text": "Your next attack rolls one extra die." }
+}

@@ -1,0 +1,24 @@
+@font-face { font-family: Gaegu; font-weight: 700; src: url('./fonts/Gaegu.woff2') format('woff2'); }
+@font-face { font-family: 'Chelsea Market'; src: url('./fonts/ChelseaMarket.woff2') format('woff2'); }
+:root { color-scheme: light dark; --bg: light-dark(#f6efdc, #2a2233); --ink: light-dark(#2f2733, #f4ecdc); --soft: light-dark(#62556e, #c9bcd6); --card: light-dark(#fffaf0, #3a3046); --plum: #6b4288; }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 700 20px/1.35 Gaegu, 'Comic Sans MS', cursive; overflow-x: clip; }
+#stage { position: relative; width: min(100%, calc((100vh - 60px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; margin: auto; background: #9cc78c; }
+#game { width: 100%; height: 100%; }
+#game canvas { display: block; touch-action: none; }
+#loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: #2f2733; font-size: 28px; text-align: center; }
+#loading progress { width: 260px; height: 18px; accent-color: var(--plum); }
+#spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#playtest { max-width: 1120px; margin: auto; padding: 14px 20px 40px; }
+summary { cursor: pointer; font: 26px 'Chelsea Market', cursive; padding: 6px 0; }
+#playtest p { margin: 6px 0 16px; color: var(--soft); max-width: 68ch; }
+#rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+#rules label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; background: var(--card); border-radius: 12px; padding: 8px 14px; }
+#rules .open span::after { content: ' (open question)'; color: light-dark(#a3302f, #f0a29b); }
+select, button { font: inherit; color: inherit; background: var(--bg); border: 2px solid var(--ink); border-radius: 12px; min-height: 44px; padding: 4px 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+button { cursor: pointer; background: var(--plum); border-color: var(--plum); color: #fff; padding: 4px 18px; }
+button:hover { filter: brightness(1.12); }
+:focus-visible { outline: 3px solid #ecb52f; outline-offset: 3px; }
