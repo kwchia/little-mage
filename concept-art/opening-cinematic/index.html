@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Little Mage opening cinematic</title>
+<meta name="claude:search" content="The first version of the opening cinematic for the video game The Little Mage, with its storyboard. Watch the watercolor storybook film, or tap any of the twelve storyboard pictures to jump to that moment. Each picture lists the action, camera, sound and narration. An animatic, intro cutscene or game trailer mockup.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Gaegu:wght@700&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#231a2e);--ink:light-dark(#2a2033,#f5effa);--soft:light-dark(#62556e,#c9bcd6);--line:light-dark(#ddd3e6,#4a3a5c);--red:light-dark(#b8393c,#ff9a94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:#5a3575;color:#fff;padding:22px 20px 34px}header>:is(h1,p,video){max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-family:"Chelsea Market","Comic Sans MS",cursive;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:30px}h3{font-size:21px}
+header p{margin:8px auto 18px}video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#fcf8ee}
+main{max-width:1200px;margin:auto;padding:36px 20px 60px}.lead{color:var(--soft);margin:6px 0 24px;max-width:66ch}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:44px}ol li{display:grid;gap:14px 32px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.jump{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;position:relative}
+.jump img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line)}
+.jump span{position:absolute;right:10px;top:10px;background:#2a2033;color:#fff;font:700 14px Nunito,sans-serif;border-radius:14px;padding:4px 11px}
+.pics{display:grid;gap:10px}
+.jump:hover img{border-color:var(--red)}:focus-visible{outline:3px solid #ecb52f;outline-offset:3px}
+h3{margin:0 0 6px}li p{margin:0 0 6px}.say{font:700 21px/1.3 Gaegu,"Comic Sans MS",cursive;color:var(--red)}dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:15px;color:var(--soft)}dt{font-weight:700}dd{margin:0}
+.todo{margin-top:56px;border-top:3px solid #5a3575;padding-top:28px}.todo ul{margin:0;padding-left:20px;columns:2;column-gap:40px}.todo li{margin-bottom:10px;break-inside:avoid}
+@media(max-width:700px){ol li{grid-template-columns:minmax(0,1fr)}.todo ul{columns:1}}
+</style></head><body>
+<header><h1>Little Mage opening cinematic</h1><p>First version, 1 minute 49 seconds, with sound.</p>
+<video id="film" controls playsinline preload="auto" poster="panels/title.jpg" src="little-mage-opening.mp4">Your browser cannot play this video.</video></header>
+<main><h2>Storyboard</h2><p class="lead">Twelve shots, in order. Press a picture to watch from that moment.</p><ol id="board"></ol>
+<section class="todo"><h2>Stand-in art</h2><p class="lead">Only the little mage comes from Keaton’s drawing. Claude made everything else to match, so any of it can be swapped for a new drawing.</p><ul>
+<li><b>King Whazzol</b>, with crown, beard and scepter</li><li><b>The evil mage</b>, kept in shadow so the real design is still open</li><li><b>Your twin:</b> your drawing with a star on the shirt, where you have a moon</li><li><b>Four students</b>, who also play the townspeople</li><li><b>The grimoire</b>, with an eye that opens</li><li><b>Spell cards</b> for Surprise, Cheer and Joyful, plus the token bag, map and backpack</li><li><b>Places:</b> the kingdom, library, academy, bedroom, throne room and the map</li><li><b>Title lettering, music and sounds</b></li></ul></section></main>
+<script src="board.js"></script><script>{
+const film=document.getElementById('film'),clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const pic=(b,k,at)=>`<button class="jump" data-t="${at}" aria-label="Watch ${b.name} from ${clock(at)}"><img loading="lazy" width="1280" height="720" src="panels/${b.id}${k}.jpg" alt=""><span>${clock(at)}</span></button>`;
+document.getElementById('board').innerHTML=BOARD.map((b,i)=>`<li><div class="pics">${pic(b,'',b.start)}${b.two?pic(b,'-2',b.start+b.two):''}</div><div><h3>${i+1}. ${b.name}</h3><p>${b.see}</p><p class="say">“${b.words.join(' ').replaceAll('... ...','... ')}”</p><dl><dt>Camera</dt><dd>${b.camera}</dd><dt>Sound</dt><dd>${b.sound}</dd><dt>Length</dt><dd>${b.len} seconds</dd></dl></div></li>`).join('');
+let whole;const go=async t=>{film.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+if(!(film.seekable.length&&film.seekable.end(0)>=t)){whole??=fetch(film.getAttribute('src')).then(r=>r.blob()).then(b=>new Promise(ok=>{film.onloadedmetadata=ok;film.src=URL.createObjectURL(b)}));await whole}
+film.currentTime=t+.05;film.play().catch(()=>{})};
+document.getElementById('board').onclick=e=>{const b=e.target.closest('.jump');if(b)go(+b.dataset.t).catch(()=>{})};
+}</script></body></html>
