@@ -30,7 +30,7 @@ export function setUpPlaytest(game: Phaser.Game) {
   };
   draw();
 
-  const restart = (scene: string, data?: object) => {
+  const restart = (scene: string, data: object) => {
     for (const s of ['title', 'walk', 'battle']) game.scene.stop(s);
     game.scene.start(scene, data);
     document.getElementById('game')!.scrollIntoView({ block: 'start' });
@@ -42,12 +42,12 @@ export function setUpPlaytest(game: Phaser.Game) {
     run.beaten = run.beaten.filter(id => id !== foe.id);
     run.hidden = run.hidden.filter(id => id !== foe.id);
     Object.assign(run, { x: foe.x - foe.sees - 60, y: foe.y, life: rules.yourLife, done: false });
-    restart('walk');
+    restart('walk', { fresh: false }); // Phaser reuses the last data if none is given
   };
   const on = (id: string, act: () => void) => document.getElementById(id)!.addEventListener('click', act);
   on('meet-soldier', () => meet('soldier'));
   on('meet-army', () => meet('army'));
-  on('tokens', () => { run.tokens += 100; restart('walk'); });
+  on('tokens', () => { run.tokens += 100; restart('walk', { fresh: false }); });
   on('again', () => { startRun(newRun()); restart('walk', { fresh: true }); });
   on('reset', () => { Object.assign(rules, defaultRules()); saveRules(); draw(); });
 }
